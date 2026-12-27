@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FinBase Support</title>
+<style>:root{color-scheme:light dark}body{font:16px system-ui;max-width:720px;margin:auto;padding:16px}
+.q{font-weight:600;margin-top:24px}.a{white-space:pre-wrap;border:1px solid #8886;border-radius:10px;padding:12px}
+details{margin:6px 0;font-size:14px}pre{white-space:pre-wrap}form{display:flex;gap:8px;position:sticky;bottom:0;padding:12px 0;background:Canvas}
+input{flex:1;padding:10px;font:inherit}button{padding:10px 16px;font:inherit}</style>
+<h1>FinBase Support</h1><p>Ask about savings, FDs, UPI, credit cards, personal loans or KYC.</p>
+<div id="log"></div><form id="f"><input id="i" required minlength="2" maxlength="500" placeholder="What is the FD premature withdrawal penalty?"><button>Ask</button></form>
+<script>
+const history_=[];
+const add=(tag,cls,text,parent=log)=>{const e=document.createElement(tag);e.className=cls;e.textContent=text;parent.append(e);return e};
+f.onsubmit=async ev=>{ev.preventDefault();const q=i.value.trim();i.value='';add('div','q',q);const box=add('div','a','Searching…');
+try{const r=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,history:history_.slice(-3)})});
+if(!r.ok)throw 0;const d=await r.json();history_.push(q);box.textContent=d.answer;
+if(d.unverified_numbers?.length)add('div','','⚠ Please verify these figures: '+d.unverified_numbers.join(', '));
+for(const s of d.sources){const x=add('details','','');add('summary','',`[${s.id}] ${s.doc} — ${s.section}`,x);add('pre','',s.text,x)}}
+catch{box.textContent='Something went wrong. Please try again.'}box.scrollIntoView()};
+</script>

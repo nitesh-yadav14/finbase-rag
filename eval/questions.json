@@ -1,0 +1,15 @@
+[
+{"q":"What is the FD interest rate for senior citizens for 1 year?","file":"sample_1.pdf","expect":"8.00%"},
+{"q":"What penalty applies if I break my fixed deposit early?","file":"sample_1.pdf","expect":"1.00%"},
+{"q":"Minimum amount to buy digital gold?","file":"sample_1.pdf","expect":"10"},
+{"q":"My UPI payment failed but money was deducted. When is it refunded?","file":"sample_2.pdf","expect":"T+2"},
+{"q":"What is the UPI limit in the first 24 hours after PIN reset?","file":"sample_2.pdf","expect":"5,000"},
+{"q":"Foreign currency markup on the Luxe credit card?","file":"sample_3.pdf","expect":"1.50%"},
+{"q":"How is the minimum amount due calculated?","file":"sample_3.pdf","expect":"5%"},
+{"q":"Is there a minimum balance requirement for the savings account?","file":"sample_4.pdf","expect":"zero"},
+{"q":"What is the minimum age for a personal loan?","file":"sample_5.pdf","expect":"21"},
+{"q":"What is the monthly credit limit under minimum KYC?","file":"sample_6.pdf","expect":"10,000"},
+{"q":"Who won the football world cup?","file":null},
+{"q":"What is the weather in Mumbai today?","file":null},
+{"q":"Recommend a good pizza recipe","file":null}
+]
